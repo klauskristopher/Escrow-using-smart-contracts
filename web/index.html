@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escrow DApp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Escrow DApp</h1>
+      <div id="wallet-section">
+        <button id="connect-btn">Connect Wallet</button>
+        <span id="account-badge" class="hidden"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="network-warning" class="alert alert-warn hidden">
+      Wrong network — please switch to Anvil (localhost:8545, chain&nbsp;31337).
+    </div>
+    <div id="status-bar" class="alert hidden"></div>
+
+    <!-- Contract address config -->
+    <section class="card">
+      <h2>Contract</h2>
+      <div class="row">
+        <input id="contract-address" type="text" placeholder="0x…contract address" />
+        <button id="load-btn">Load</button>
+      </div>
+      <p class="hint">Default: last Anvil deployment (<code id="default-addr"></code>)</p>
+    </section>
+
+    <!-- My Deals -->
+    <section class="card" id="deals-section">
+      <div class="section-header">
+        <h2>My Deals</h2>
+        <button id="refresh-btn" disabled>Refresh</button>
+      </div>
+      <div id="deals-list">
+        <p class="muted">Connect wallet and load contract to see your deals.</p>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <div class="actions-grid">
+
+      <!-- Make Deal -->
+      <section class="card">
+        <h2>Make Deal</h2>
+        <label>Buyer address
+          <input id="md-buyer" type="text" placeholder="0x…" />
+        </label>
+        <label>Seller address
+          <input id="md-seller" type="text" placeholder="0x…" />
+        </label>
+        <label>Price (ETH)
+          <input id="md-price" type="number" step="0.0001" placeholder="0.1" />
+        </label>
+        <label>Nonce (auto-generated)
+          <div class="nonce-row">
+            <input id="md-nonce" type="text" readonly />
+            <button type="button" id="regen-nonce-btn">&#8635;</button>
+          </div>
+        </label>
+        <button id="make-deal-btn" disabled>Make Deal</button>
+      </section>
+
+      <!-- Fund Deal -->
+      <section class="card">
+        <h2>Fund Deal</h2>
+        <p class="hint">Buyer locks ETH into escrow. Amount must match agreed price.</p>
+        <label>Nonce
+          <input id="fund-nonce" type="number" placeholder="1" />
+        </label>
+        <label>Amount (ETH)
+          <input id="fund-amount" type="number" step="0.0001" placeholder="0.1" />
+        </label>
+        <button id="fund-btn" disabled>Fund</button>
+      </section>
+
+      <!-- Verify Deal -->
+      <section class="card">
+        <h2>Verify Deal</h2>
+        <p class="hint">Buyer confirms delivery — unlocks funds for the seller to withdraw.</p>
+        <label>Nonce
+          <input id="verify-nonce" type="number" placeholder="1" />
+        </label>
+        <button id="verify-btn" disabled>Verify</button>
+      </section>
+
+      <!-- Decline Deal -->
+      <section class="card">
+        <h2>Decline Deal</h2>
+        <p class="hint">Buyer cancels — ETH is refunded to the buyer.</p>
+        <label>Nonce
+          <input id="decline-nonce" type="number" placeholder="1" />
+        </label>
+        <button id="decline-btn" disabled>Decline</button>
+      </section>
+
+      <!-- Withdraw -->
+      <section class="card">
+        <h2>Withdraw</h2>
+        <p class="hint">Seller withdraws after buyer verified the deal.</p>
+        <label>Nonce
+          <input id="withdraw-nonce" type="number" placeholder="1" />
+        </label>
+        <button id="withdraw-btn" disabled>Withdraw</button>
+      </section>
+
+      <!-- Check Lock Phase -->
+      <section class="card">
+        <h2>Check Lock Phase</h2>
+        <p class="hint">Returns <strong>true</strong> when funds are locked (deal funded, not yet verified).</p>
+        <label>Nonce
+          <input id="lock-nonce" type="number" placeholder="1" />
+        </label>
+        <button id="lock-btn" disabled>Check</button>
+        <p id="lock-result" class="result hidden"></p>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/web3@4.9.0/dist/web3.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

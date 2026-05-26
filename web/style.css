@@ -1,0 +1,248 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #22263a;
+  --border: #2e3150;
+  --accent: #6c63ff;
+  --accent-hover: #857dff;
+  --danger: #e05c5c;
+  --success: #4caf84;
+  --warn: #e0a040;
+  --text: #e2e4f0;
+  --muted: #8b8fa8;
+  --radius: 10px;
+  --font: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+header h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+/* ── Wallet ── */
+#wallet-section { display: flex; align-items: center; gap: 10px; }
+#account-badge {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-family: monospace;
+  color: var(--accent-hover);
+}
+
+/* ── Main ── */
+main {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── Actions grid ── */
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+/* ── Form elements ── */
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+input[type="text"],
+input[type="number"] {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 8px 11px;
+  font-size: 0.9rem;
+  font-family: monospace;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+.row input { flex: 1; }
+
+.nonce-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.nonce-row input {
+  flex: 1;
+  color: var(--muted);
+  cursor: default;
+}
+#regen-nonce-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1.1rem;
+  padding: 7px 10px;
+  border-radius: 6px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+#regen-nonce-btn:hover { background: var(--border); }
+
+/* ── Buttons ── */
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+button:hover:not(:disabled) { background: var(--accent-hover); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+#connect-btn { padding: 8px 16px; }
+
+/* ── Section header ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-header button { padding: 6px 14px; font-size: 0.82rem; }
+
+/* ── Deals list ── */
+#deals-list { display: flex; flex-direction: column; gap: 10px; }
+.deal-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.deal-card .deal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.deal-nonce {
+  font-weight: 700;
+  color: var(--accent-hover);
+  font-size: 0.9rem;
+}
+.deal-role {
+  font-size: 0.75rem;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-weight: 600;
+}
+.role-buyer { background: #2a3a5c; color: #7aafff; }
+.role-seller { background: #2a4a3a; color: #5dd9a0; }
+.role-both { background: #3a2a5c; color: #c47aff; }
+.deal-row { font-size: 0.82rem; color: var(--muted); }
+.deal-row span { color: var(--text); font-family: monospace; word-break: break-all; }
+.deal-price { font-size: 0.95rem; font-weight: 600; color: var(--success); }
+.lock-badge {
+  font-size: 0.75rem;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-weight: 600;
+}
+.lock-locked { background: #3a2a10; color: var(--warn); }
+.lock-unlocked { background: #1a2a3a; color: var(--muted); }
+
+/* ── Alerts ── */
+.alert {
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 0.9rem;
+}
+.alert-warn { background: #2a2010; border: 1px solid var(--warn); color: var(--warn); }
+.alert-success { background: #102a1e; border: 1px solid var(--success); color: var(--success); }
+.alert-error { background: #2a1010; border: 1px solid var(--danger); color: var(--danger); }
+.alert-info { background: #1a1f3a; border: 1px solid var(--accent); color: var(--accent-hover); }
+
+/* ── Misc ── */
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 0.875rem; }
+.hint { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+.hint code { color: var(--accent-hover); background: var(--surface2); padding: 1px 5px; border-radius: 4px; }
+.result {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  main { padding: 0 12px 48px; }
+  .actions-grid { grid-template-columns: 1fr; }
+}

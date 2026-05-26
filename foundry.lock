@@ -1,0 +1,11 @@
+{
+  "lib/chainlink-local": {
+    "rev": "cd3bfb8c42716cfb791174314eba2c0d178551b9"
+  },
+  "lib/forge-std": {
+    "tag": {
+      "name": "v1.16.1",
+      "rev": "620536fa5277db4e3fd46772d5cbc1ea0696fb43"
+    }
+  }
+}
